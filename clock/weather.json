@@ -13,7 +13,7 @@
 		<link href="/_app/immutable/chunks/CtGfO_oe.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/DUhB3PK9.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/PKGtCPZq.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.wxhOvrFc.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.5XW4rqkZ.js" rel="modulepreload">
 		<link href="/_app/immutable/nodes/0.C_abMB_w.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/XKyaHtl9.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/DZWWRJaa.js" rel="modulepreload">
@@ -103,16 +103,16 @@
 			
 			<script>
 				{
-					__sveltekit_1igak4n = {
+					__sveltekit_10zmvq8 = {
 						base: "",
-						version: "e55d6c1c68c2b882b507ce64d5a2c23aa82112eb"
+						version: "c2d2470bc92fe90c9f729bc0ef992a62b61040fc"
 					};
 
 					const element = document.currentScript.parentElement;
 
 					import("/_app/immutable/entry/start.v-X7mA0q.js").then(async (kit) => {
-						kit.init(__sveltekit_1igak4n);
-						const app = await import("/_app/immutable/entry/app.wxhOvrFc.js");
+						kit.init(__sveltekit_10zmvq8);
+						const app = await import("/_app/immutable/entry/app.5XW4rqkZ.js");
 						kit.start(app, element, {
 							node_ids: [0, 43],
 							data: [null,null],
