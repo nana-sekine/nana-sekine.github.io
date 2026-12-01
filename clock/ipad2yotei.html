@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+<!DOCTYPE html>ã€€
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <!-- ƒz[ƒ€‰æ–Ê‚É’Ç‰Á‚µ‚½Û‚ÉSafari‚Ìã•”ƒo[‚ğÁ‚·İ’è -->
+    <!-- ãƒ›ãƒ¼ãƒ ç”»é¢ã«è¿½åŠ ã—ãŸéš›ã«Safariã®ä¸Šéƒ¨ãƒãƒ¼ã‚’æ¶ˆã™è¨­å®š -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>ƒfƒWƒ^ƒ‹Œv</title>
+    <title>ãƒ‡ã‚¸ã‚¿ãƒ«æ™‚è¨ˆ</title>
     <style>
         html, body {
             width: 100%;
@@ -18,7 +18,7 @@
             overflow: hidden;
         }
 
-        /* 1. ‘S‘Ì‚ÌˆÊ’u */
+        /* 1. å…¨ä½“ã®ä½ç½® */
         .clock-container {
             width: 100%;
             text-align: center;
@@ -27,14 +27,14 @@
         }
 
 
-        /* 2. yz‚ÌƒtƒHƒ“ƒgEƒTƒCƒY’²® */
+        /* 2. ã€æ™‚åˆ»ã€‘ã®ãƒ•ã‚©ãƒ³ãƒˆãƒ»ã‚µã‚¤ã‚ºèª¿æ•´ */
         #time {
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-size: 400px;
             font-weight: bold;
             line-height: 1.2;
             letter-spacing: 5px;
-            /* š¶‚Ö­‚µŠñ‚¹‚éİ’èiƒ}ƒCƒiƒX’l‚ğ‘å‚«‚­‚·‚é‚Æ‚³‚ç‚É¶‚ÖˆÚ“®‚µ‚Ü‚·j */
+            /* â˜…å·¦ã¸å°‘ã—å¯„ã›ã‚‹è¨­å®šï¼ˆãƒã‚¤ãƒŠã‚¹å€¤ã‚’å¤§ããã™ã‚‹ã¨ã•ã‚‰ã«å·¦ã¸ç§»å‹•ã—ã¾ã™ï¼‰ */
             margin: 0 0 0 -25px;
             padding: 0;
         }
@@ -43,7 +43,7 @@
 
         
 
-        /* 3. yŒ“úz‚ÌƒtƒHƒ“ƒgEƒTƒCƒY’²® */
+        /* 3. ã€æœˆæ—¥ã€‘ã®ãƒ•ã‚©ãƒ³ãƒˆãƒ»ã‚µã‚¤ã‚ºèª¿æ•´ */
         #date {
             font-family: "Helvetica Neue", Helvetica, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 140pt;
@@ -55,7 +55,7 @@
             white-space: nowrap;
         }
 
-        /* 4. y—\’èƒƒbƒZ[ƒWiƒ}[ƒL[jz¦JavaScript§Œä”Å */
+        /* 4. ã€äºˆå®šãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ï¼ˆãƒãƒ¼ã‚­ãƒ¼ï¼‰ã€‘â€»JavaScriptåˆ¶å¾¡ç‰ˆ */
         .marquee-wrapper {
             position: relative;
             width: 100%;
@@ -76,7 +76,7 @@
             line-height: 1.15;
         }
 
-        /* iPad‚ğc’u‚«‚É‚µ‚½‚Ì©“®k¬İ’è */
+        /* iPadã‚’ç¸¦ç½®ãã«ã—ãŸæ™‚ã®è‡ªå‹•ç¸®å°è¨­å®š */
         @media screen and (max-width: 800px) {
             .clock-container { margin-top: -10px; }
             #time { font-size: 210px; letter-spacing: -2px; }
@@ -90,9 +90,9 @@
 
     <div class="clock-container">
         <div id="time">0:00</div>
-        <div id="date">1/01 “ú—j“ú</div>
+        <div id="date">1/01 æ—¥æ›œæ—¥</div>
         <div class="marquee-wrapper">
-            <div id="schedule">—\’è‚ğ“Ç‚İ‚İ’†...</div>
+            <div id="schedule">äºˆå®šã‚’èª­ã¿è¾¼ã¿ä¸­...</div>
         </div>
     </div>
 
@@ -101,12 +101,12 @@
         var overrideSchedules = [];
         var xhr = new XMLHttpRequest();
 
-        // ƒXƒNƒ[ƒ‹§Œä—p‚Ì•Ï”
+        // ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«åˆ¶å¾¡ç”¨ã®å¤‰æ•°
         var scheduleEl = document.getElementById('schedule');
         var wrapperEl = document.querySelector('.marquee-wrapper');
         var currentX = window.innerWidth || 1024;
         var textWidth = 0;
-        var scrollSpeed = 4; // š—¬‚ê‚éƒXƒs[ƒhi‘å‚«‚¢‚Ù‚Ç‘¬‚¢j
+        var scrollSpeed = 4; // â˜…æµã‚Œã‚‹ã‚¹ãƒ”ãƒ¼ãƒ‰ï¼ˆå¤§ãã„ã»ã©é€Ÿã„ï¼‰
 
         function resetMarqueePosition() {
             var containerWidth = wrapperEl.offsetWidth || window.innerWidth || 1024;
@@ -125,7 +125,7 @@
             scheduleEl.style.left = currentX + 'px';
         }
 
-        // “ú•¶š—ñ‚ğDateƒIƒuƒWƒFƒNƒg‚É•ÏŠ·‚·‚éŠÖ”
+        // æ—¥æ™‚æ–‡å­—åˆ—ã‚’Dateã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«å¤‰æ›ã™ã‚‹é–¢æ•°
         function parseDateTime(str) {
             if (!str) return null;
             var digits = str.replace(/[^0-9]/g, '');
@@ -140,7 +140,7 @@
             return new Date(year, month, day, hour, minute, 0);
         }
 
-        // option.csv ‚ğ“Ç‚İ‚ŞŠÖ”
+        // option.csv ã‚’èª­ã¿è¾¼ã‚€é–¢æ•°
         function loadOptionCSV() {
             if (xhr.readyState !== 0 && xhr.readyState !== 4) {
                 return;
@@ -161,7 +161,7 @@
 
                             var parts = line.split(',');
                             if (parts.length >= 3) {
-                                // šŠmÀ‚É [0] ‚Æ [1] ‚ğw’è‚µ‚Ä‚¢‚Ü‚·
+                                // â˜…ç¢ºå®Ÿã« [0] ã¨ [1] ã‚’æŒ‡å®šã—ã¦ã„ã¾ã™
                                 var start = parseDateTime(parts[0]);
                                 var end = parseDateTime(parts[1]);
                                 var text = parts.slice(2).join(',').trim();
@@ -186,7 +186,7 @@
         function updateClock() {
             var now = new Date();
 
-            // 1s–ÚFi12ŠÔ§E1?12•\¦ —á: 1:05, 12:30j
+            // 1è¡Œç›®ï¼šæ™‚åˆ»ï¼ˆ12æ™‚é–“åˆ¶ãƒ»1?12æ™‚è¡¨ç¤º ä¾‹: 1:05, 12:30ï¼‰
             var rawHours = now.getHours();
             var displayHours = rawHours % 12;
             if (displayHours === 0) {
@@ -195,14 +195,14 @@
             var minutes = ('0' + now.getMinutes()).slice(-2);
             document.getElementById('time').innerHTML = displayHours + ':' + minutes;
 
-            // 2s–ÚFm/dd –—j“ú •\‹L
+            // 2è¡Œç›®ï¼šm/dd ï¼Šæ›œæ—¥ è¡¨è¨˜
             var month = now.getMonth() + 1;
             var day = ('0' + now.getDate()).slice(-2);
-            var daysOfWeek = ['“ú—j', 'Œ—j', '‰Î—j', '…—j', '–Ø—j', '‹à—j', '“y—j'];
+            var daysOfWeek = ['æ—¥æ›œ', 'æœˆæ›œ', 'ç«æ›œ', 'æ°´æ›œ', 'æœ¨æ›œ', 'é‡‘æ›œ', 'åœŸæ›œ'];
             var dayOfWeek = daysOfWeek[now.getDay()];
             document.getElementById('date').innerHTML = month + '/' + day + ' ' + dayOfWeek;
 
-            // 3s–ÚF‚Ü‚¸CSV‚Ì—Õ—\’è‚ÉŠY“–‚·‚éŠÔ‘Ñ‚©ƒ`ƒFƒbƒN
+            // 3è¡Œç›®ï¼šã¾ãšCSVã®è‡¨æ™‚äºˆå®šã«è©²å½“ã™ã‚‹æ™‚é–“å¸¯ã‹ãƒã‚§ãƒƒã‚¯
             var message = '';
             for (var i = 0; i < overrideSchedules.length; i++) {
                 var item = overrideSchedules[i];
@@ -212,33 +212,33 @@
                 }
             }
 
-            // CSV‚ÌŠY“–—\’è‚ª‚È‚¯‚ê‚ÎA’Êí‚Ì—j“ú‚²‚Æ‚Ì—\’è‚ğ”»’è
+            // CSVã®è©²å½“äºˆå®šãŒãªã‘ã‚Œã°ã€é€šå¸¸ã®æ›œæ—¥ã”ã¨ã®äºˆå®šã‚’åˆ¤å®š
             if (message === '') {
                 var currentHour = now.getHours();
                 var today = now.getDay();
                 var targetDay = today;
-                var prefix = '¡“ú‚Í';
+                var prefix = 'ä»Šæ—¥ã¯';
 
-                // Ø‚è‘Ö‚¦‚Ì”»’èi‹à—j“ú(5)‚Í15A‚»‚êˆÈŠO‚Í11j
+                // åˆ‡ã‚Šæ›¿ãˆæ™‚åˆ»ã®åˆ¤å®šï¼ˆé‡‘æ›œæ—¥(5)ã¯15æ™‚ã€ãã‚Œä»¥å¤–ã¯11æ™‚ï¼‰
                 var switchHour = (today === 5) ? 15 : 11;
 
                 if (currentHour >= switchHour) {
                     targetDay = (today + 1) % 7;
-                    prefix = '–¾“ú‚Í';
+                    prefix = 'æ˜æ—¥ã¯';
                 }
 
                 if (targetDay === 0) {
-                    message = prefix + '—\’è‚È‚µ';
+                    message = prefix + 'äºˆå®šãªã—';
                 } else if (targetDay === 1 || targetDay === 3) {
-                    message = prefix + 'ƒŠƒnƒrƒŠ@845•ª';
+                    message = prefix + 'ãƒªãƒãƒ“ãƒªã€€8æ™‚45åˆ†';
                 } else if (targetDay === 2 || targetDay === 4 || targetDay === 6) {
-                    message = prefix + '“§Í@945•ª';
+                    message = prefix + 'é€æã€€9æ™‚45åˆ†';
                 } else if (targetDay === 5) {
-                    message = prefix + '–K–âŠÅŒì 1330•ª';
+                    message = prefix + 'è¨ªå•çœ‹è­· 13æ™‚30åˆ†';
                 }
             }
 
-            // ƒƒbƒZ[ƒW‚ª•Ï‚í‚Á‚½‚¾‚¯HTML‚ğXV‚µA‰E’[‚©‚çÄƒXƒ^[ƒg
+            // ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒå¤‰ã‚ã£ãŸæ™‚ã ã‘HTMLã‚’æ›´æ–°ã—ã€å³ç«¯ã‹ã‚‰å†ã‚¹ã‚¿ãƒ¼ãƒˆ
             if (message !== lastMessage) {
                 scheduleEl.innerHTML = message;
                 lastMessage = message;
@@ -246,15 +246,15 @@
             }
         }
 
-        // ‰‰ñÀs
+        // åˆå›å®Ÿè¡Œ
         updateClock();
         loadOptionCSV();
 
-        // –ñ33ƒ~ƒŠ•b‚²‚Æ‚É•¶š‚ğŠŠ‚ç‚©‚ÉˆÚ“®
+        // ç´„33ãƒŸãƒªç§’ã”ã¨ã«æ–‡å­—ã‚’æ»‘ã‚‰ã‹ã«ç§»å‹•
         setInterval(stepMarquee, 33);
-        // 1•b‚²‚Æ‚ÉŒv‚Æ•\¦”»’è‚ğXV
+        // 1ç§’ã”ã¨ã«æ™‚è¨ˆã¨è¡¨ç¤ºåˆ¤å®šã‚’æ›´æ–°
         setInterval(updateClock, 1000);
-        // 10•b‚²‚Æ‚Éoption.csv‚ğÄ“Ç‚İ‚İ
+        // 10ç§’ã”ã¨ã«option.csvã‚’å†èª­ã¿è¾¼ã¿
         setInterval(loadOptionCSV, 10000);
     </script>
 
