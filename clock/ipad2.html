@@ -8,6 +8,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>ipad2option</title>
     <style>
+        /* 同フォルダの irohamaru-Regular.ttf を読み込む設定 */
+        @font-face {
+            font-family: "IrohaMaru";
+            src: url("irohamaru-Regular.ttf") format("truetype");
+            font-weight: normal;
+            font-style: normal;
+        }
+
         html, body {
             width: 100%;
             height: 100%;
@@ -16,6 +24,7 @@
             background-color: #1a1a1a;
             color: #00ffcc;
             overflow: hidden;
+            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", sans-serif;
         }
 
         /* 1. 全体の位置 */
@@ -28,7 +37,7 @@
 
         /* 2. 【時刻】のフォント・サイズ調整 */
         #time {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-family: "IrohaMaru", "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-size: 400px;
             font-weight: bold;
             line-height: 1.2;
@@ -41,12 +50,12 @@
         /* 時刻のコロン（：）を数字の高さの中央に合わせる調整 */
         .colon {
             position: relative;
-            top: -0.08em; /* ★マイナス値を大きくするとさらに上に移動します（例: -0.09em） */
+            top: -0.05em; /* ★フォントに合わせて少し控えめに調整（ズレる場合は数値を変更してください） */
         }
 
         /* 3. 【月日・曜日】のフォント・サイズ・色調整 */
         #date {
-            font-family: "Helvetica Neue", Helvetica, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 95pt;
             font-weight: bold;
             line-height: 1.1;
@@ -80,7 +89,7 @@
             top: 0;
             left: 1024px;
             white-space: nowrap;
-            font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Helvetica Neue", sans-serif;
+            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 140pt;
             font-weight: bold;
             color: #ff9900;
