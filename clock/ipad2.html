@@ -7,15 +7,16 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>ipad2option</title>
-    <style>
-        /* 同フォルダの irohamaru-Regular.ttf を読み込む設定 */
+    <style id="dynamic-font-style">
+        /* デフォルトのフォント設定（CSVのfont行で自動上書きされます） */
         @font-face {
-            font-family: "IrohaMaru";
+            font-family: "CustomClockFont";
             src: url("irohamaru-Regular.ttf") format("truetype");
             font-weight: normal;
             font-style: normal;
         }
-
+    </style>
+    <style>
         html, body {
             width: 100%;
             height: 100%;
@@ -24,7 +25,7 @@
             background-color: #1a1a1a;
             color: #00ffcc;
             overflow: hidden;
-            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", sans-serif;
+            font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", sans-serif;
         }
 
         /* 1. 全体の位置 */
@@ -37,7 +38,7 @@
 
         /* 2. 【時刻】のフォント・サイズ調整 */
         #time {
-            font-family: "IrohaMaru", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-family: "CustomClockFont", "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-size: 400px;
             font-weight: bold;
             line-height: 1.2;
@@ -50,12 +51,12 @@
         /* 時刻のコロン（：）を数字の高さの中央に合わせる調整 */
         .colon {
             position: relative;
-            top: -0.05em; /* ★フォントに合わせて少し控えめに調整（ズレる場合は数値を変更してください） */
+            top: -0.05em;
         }
 
         /* 3. 【月日・曜日】のフォント・サイズ・色調整 */
         #date {
-            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 95pt;
             font-weight: bold;
             line-height: 1.1;
@@ -89,7 +90,7 @@
             top: 0;
             left: 1024px;
             white-space: nowrap;
-            font-family: "IrohaMaru", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 140pt;
             font-weight: bold;
             color: #ff9900;
@@ -99,10 +100,10 @@
         /* iPadを縦置きにした時の自動縮小設定 */
         @media screen and (max-width: 800px) {
             .clock-container { margin-top: -10px; }
-            #time { font-size: 210px; letter-spacing: -2px; }
-            #date { font-size: 42pt; margin-top: 25px; }
+            #time { font-size: 210px !important; letter-spacing: -2px; }
+            #date { font-size: 42pt !important; margin-top: 25px; }
             .marquee-wrapper { margin-top: 25px; height: 95px; }
-            #schedule { font-size: 55pt; }
+            #schedule { font-size: 55pt !important; }
         }
     </style>
 </head>
@@ -119,11 +120,14 @@
 
     <script>
         var lastMessage = '';
+        var lastFontSetting = '';
         var overrideSchedules = [];
         var weeklySchedules = [];
         var xhr = new XMLHttpRequest();
 
         // スクロール制御用の変数
+        var timeEl = document.getElementById('time');
+        var dateEl = document.getElementById('date');
         var scheduleEl = document.getElementById('schedule');
         var wrapperEl = document.querySelector('.marquee-wrapper');
         var currentX = window.innerWidth || 1024;
@@ -147,6 +151,46 @@
             scheduleEl.style.left = currentX + 'px';
         }
 
+        // フォントと各行のサイズを動的に反映する関数
+        function applyFontSettings(fontNameOrFile, size1, size2, size3) {
+            var settingKey = [fontNameOrFile, size1, size2, size3].join('|');
+            if (settingKey === lastFontSetting) return;
+            lastFontSetting = settingKey;
+
+            if (fontNameOrFile) {
+                var styleEl = document.getElementById('dynamic-font-style');
+                var isFontFile = /\.(ttf|otf|woff|woff2)$/i.test(fontNameOrFile);
+                var fontStack = '';
+
+                if (isFontFile) {
+                    var cssRule = '@font-face { font-family: "CustomClockFont"; src: url("' + fontNameOrFile + '") format("truetype"); font-weight: normal; font-style: normal; }';
+                    if (styleEl.styleSheet) {
+                        styleEl.styleSheet.cssText = cssRule;
+                    } else {
+                        styleEl.innerHTML = cssRule;
+                    }
+                    fontStack = '"CustomClockFont", "Hiragino Kaku Gothic ProN", sans-serif';
+                } else {
+                    fontStack = '"' + fontNameOrFile + '", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif';
+                }
+
+                document.body.style.fontFamily = fontStack;
+                timeEl.style.fontFamily = fontStack;
+                dateEl.style.fontFamily = fontStack;
+                scheduleEl.style.fontFamily = fontStack;
+            }
+
+            if (size1) {
+                timeEl.style.fontSize = /^[0-9.]+$/.test(size1) ? (size1 + 'px') : size1;
+            }
+            if (size2) {
+                dateEl.style.fontSize = /^[0-9.]+$/.test(size2) ? (size2 + 'pt') : size2;
+            }
+            if (size3) {
+                scheduleEl.style.fontSize = /^[0-9.]+$/.test(size3) ? (size3 + 'pt') : size3;
+            }
+        }
+
         // 半角数字を全角数字に変換する関数
         function toFullWidthNumber(num) {
             var str = String(num);
@@ -163,7 +207,8 @@
             return result;
         }
 
-        // 日時文字列(yyyymmddhhmm)をDateオブジェクトに変換する関数
+
+               // 日時文字列(yyyymmddhhmm)をDateオブジェクトに変換する関数
         function parseDateTime(str) {
             if (!str) return null;
             var digits = str.replace(/[^0-9]/g, '');
@@ -223,13 +268,19 @@
 
                         for (var i = 0; i < lines.length; i++) {
                             var line = lines[i].trim();
-                            if (!line) continue;
+                            if (!line || line.charAt(0) === '#' || line.indexOf('****') === 0) continue;
 
                             var parts = line.split(',');
                             var firstCol = parts[0].trim();
+                            var firstColLower = firstCol.toLowerCase();
 
-                            if (firstCol.toLowerCase() === 'opt') {
-                                // 例外予定: opt,開始日時,終了日時,表示データ
+                            if (firstColLower === 'font') {
+                                var fFile = parts[1] ? parts[1].trim() : '';
+                                var s1 = parts[2] ? parts[2].trim() : '';
+                                var s2 = parts[3] ? parts[3].trim() : '';
+                                var s3 = parts[4] ? parts[4].trim() : '';
+                                applyFontSettings(fFile, s1, s2, s3);
+                            } else if (firstColLower === 'opt') {
                                 if (parts.length >= 4) {
                                     var start = parseDateTime(parts[1]);
                                     var end = parseDateTime(parts[2]);
@@ -244,7 +295,6 @@
                                     }
                                 }
                             } else {
-                                // 通常予定: 曜日時刻,表示データ
                                 if (parts.length >= 2) {
                                     var weekMin = parseWeeklyTime(firstCol);
                                     var wText = parts.slice(1).join(',').trim();
@@ -259,7 +309,6 @@
                             }
                         }
 
-                        // 曜日予定を時間順（日曜0:00〜土曜23:59）に並べ替え
                         parsedWeekly.sort(function(a, b) {
                             return a.minutes - b.minutes;
                         });
@@ -283,7 +332,7 @@
                 displayHours = 12;
             }
             var minutes = ('0' + now.getMinutes()).slice(-2);
-            document.getElementById('time').innerHTML =
+            timeEl.innerHTML =
                 displayHours + '<span class="colon">:</span>' + minutes;
 
             // 2行目：全角数字の月日（先頭ゼロなし・黄色）＋（日月火...）（黄緑）
@@ -291,7 +340,7 @@
             var dayFull = toFullWidthNumber(now.getDate());
             var daysOfWeek = ['日', '月', '火', '水', '木', '金', '土'];
             var dayOfWeek = daysOfWeek[now.getDay()];
-            document.getElementById('date').innerHTML =
+            dateEl.innerHTML =
                 '<span class="date-part">' + monthFull + '月' + dayFull + '日</span>' +
                 '<span class="week-part">（' + dayOfWeek + '）</span>';
 
@@ -308,7 +357,6 @@
             // 例外予定がなければ、CSVの曜日ごとの予定を判定
             if (message === '' && weeklySchedules.length > 0) {
                 var currentWeekMin = (now.getDay() * 24 * 60) + (now.getHours() * 60) + now.getMinutes();
-                // 週の最初より前の時間帯は週の最後の予定を引き継ぐ
                 var matchedText = weeklySchedules[weeklySchedules.length - 1].text;
 
                 for (var j = 0; j < weeklySchedules.length; j++) {
@@ -343,5 +391,5 @@
 
 </body>
 </html>
-
+ 
     
