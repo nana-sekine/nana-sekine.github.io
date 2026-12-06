@@ -1,3 +1,6 @@
+
+ 
+    
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -26,6 +29,7 @@
             color: #00ffcc;
             overflow: hidden;
             font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* 1. 全体の位置 */
@@ -40,7 +44,7 @@
         #time {
             font-family: "CustomClockFont", "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-size: 400px;
-            font-weight: bold;
+            font-weight: normal;
             line-height: 1.2;
             letter-spacing: 5px;
             /* ★左へ少し寄せる設定（マイナス値を大きくするとさらに左へ移動します） */
@@ -54,11 +58,12 @@
             top: -0.05em;
         }
 
-        /* 3. 【月日・曜日】のフォント・サイズ・色調整 */
+
+                /* 3. 【月日・曜日】のフォント・サイズ・色調整 */
         #date {
             font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 95pt;
-            font-weight: bold;
+            font-weight: normal;
             line-height: 1.1;
             letter-spacing: 0px;
             margin-top: -50px;
@@ -66,7 +71,7 @@
             white-space: nowrap;
         }
 
-        /* 日時（全角数字の月日）の色：黄色 */
+        /* 日時（半角数字の月日）の色：黄色 */
         .date-part {
             color: #ffff00;
         }
@@ -92,7 +97,7 @@
             white-space: nowrap;
             font-family: "CustomClockFont", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
             font-size: 140pt;
-            font-weight: bold;
+            font-weight: normal;
             color: #ff9900;
             line-height: 1.15;
         }
@@ -111,14 +116,14 @@
 
     <div class="clock-container">
         <div id="time">0<span class="colon">:</span>00</div>
-        <div id="date"><span class="date-part">１月１日</span><span class="week-part">（日）</span></div>
+        <div id="date"><span class="date-part">1月1日</span><span class="week-part">（日）</span></div>
         <div class="marquee-wrapper">
             <div id="schedule">予定を読み込み中...</div>
         </div>
     </div>
 
 
-    <script>
+        <script>
         var lastMessage = '';
         var lastFontSetting = '';
         var overrideSchedules = [];
@@ -151,7 +156,7 @@
             scheduleEl.style.left = currentX + 'px';
         }
 
-        // フォントと各行のサイズを動的に反映する関数
+        // フォントと各行のサイズ・太さを動的に反映する関数
         function applyFontSettings(fontNameOrFile, size1, size2, size3) {
             var settingKey = [fontNameOrFile, size1, size2, size3].join('|');
             if (settingKey === lastFontSetting) return;
@@ -161,8 +166,10 @@
                 var styleEl = document.getElementById('dynamic-font-style');
                 var isFontFile = /\.(ttf|otf|woff|woff2)$/i.test(fontNameOrFile);
                 var fontStack = '';
+                var fontWeight = 'normal';
 
                 if (isFontFile) {
+                    // .ttf等の外部フォントは2重描画防止のため normal に設定
                     var cssRule = '@font-face { font-family: "CustomClockFont"; src: url("' + fontNameOrFile + '") format("truetype"); font-weight: normal; font-style: normal; }';
                     if (styleEl.styleSheet) {
                         styleEl.styleSheet.cssText = cssRule;
@@ -170,14 +177,21 @@
                         styleEl.innerHTML = cssRule;
                     }
                     fontStack = '"CustomClockFont", "Hiragino Kaku Gothic ProN", sans-serif';
+                    fontWeight = 'normal';
                 } else {
+                    // Helvetica Neue などの内蔵フォントは bold（太字）に設定
                     fontStack = '"' + fontNameOrFile + '", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif';
+                    fontWeight = 'bold';
                 }
 
                 document.body.style.fontFamily = fontStack;
                 timeEl.style.fontFamily = fontStack;
                 dateEl.style.fontFamily = fontStack;
                 scheduleEl.style.fontFamily = fontStack;
+
+                timeEl.style.fontWeight = fontWeight;
+                dateEl.style.fontWeight = fontWeight;
+                scheduleEl.style.fontWeight = fontWeight;
             }
 
             if (size1) {
@@ -191,24 +205,7 @@
             }
         }
 
-        // 半角数字を全角数字に変換する関数
-        function toFullWidthNumber(num) {
-            var str = String(num);
-            var fullDigits = ['０', '１', '２', '３', '４', '５', '６', '７', '８', '９'];
-            var result = '';
-            for (var i = 0; i < str.length; i++) {
-                var code = str.charCodeAt(i);
-                if (code >= 48 && code <= 57) {
-                    result += fullDigits[code - 48];
-                } else {
-                    result += str.charAt(i);
-                }
-            }
-            return result;
-        }
-
-
-               // 日時文字列(yyyymmddhhmm)をDateオブジェクトに変換する関数
+        // 日時文字列(yyyymmddhhmm)をDateオブジェクトに変換する関数
         function parseDateTime(str) {
             if (!str) return null;
             var digits = str.replace(/[^0-9]/g, '');
@@ -223,7 +220,8 @@
             return new Date(year, month, day, hour, minute, 0);
         }
 
-        // 「Sun00:00」などを日曜0:00からの経過分数に変換する関数
+
+                    // 「Sun00:00」などを日曜0:00からの経過分数に変換する関数
         function parseWeeklyTime(str) {
             if (!str) return null;
             var s = str.trim();
@@ -335,13 +333,13 @@
             timeEl.innerHTML =
                 displayHours + '<span class="colon">:</span>' + minutes;
 
-            // 2行目：全角数字の月日（先頭ゼロなし・黄色）＋（日月火...）（黄緑）
-            var monthFull = toFullWidthNumber(now.getMonth() + 1);
-            var dayFull = toFullWidthNumber(now.getDate());
+            // 2行目：半角数字の月日（先頭ゼロなし・黄色）＋（日月火...）（黄緑）
+            var month = now.getMonth() + 1;
+            var day = now.getDate();
             var daysOfWeek = ['日', '月', '火', '水', '木', '金', '土'];
             var dayOfWeek = daysOfWeek[now.getDay()];
             dateEl.innerHTML =
-                '<span class="date-part">' + monthFull + '月' + dayFull + '日</span>' +
+                '<span class="date-part">' + month + '月' + day + '日</span>' +
                 '<span class="week-part">（' + dayOfWeek + '）</span>';
 
             // 3行目：まずCSVの例外予定(opt)に該当する時間帯かチェック
@@ -391,5 +389,3 @@
 
 </body>
 </html>
- 
-    
