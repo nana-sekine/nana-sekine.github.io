@@ -6,7 +6,7 @@
     <!-- ホーム画面に追加した際にSafariの上部バーを消す設定 -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>デジタル時計</title>
+    <title>ipad2option</title>
     <style>
         html, body {
             width: 100%;
@@ -18,109 +18,65 @@
             overflow: hidden;
         }
 
-        /* ==========================================
-           1. 全体の位置・【時刻上部の隙間】の調整
-           ========================================== */
+        /* 1. 全体の位置 */
         .clock-container {
             width: 100%;
             text-align: center;
-            /* ★時刻上部の隙間：マイナス値を大きくすると上に詰まり、プラスにすると下に下がります */
-            margin-top: -20px;
+            margin-top: -80px;
             padding-top: 0;
         }
 
-        /* ==========================================
-           2. 【時刻】のフォント・サイズ調整
-           ========================================== */
+        /* 2. 【時刻】のフォント・サイズ調整 */
         #time {
-            /* ★時刻のフォント */
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            /* ★時刻のフォントサイズ */
             font-size: 400px;
             font-weight: bold;
-            line-height: 0.88;
-            letter-spacing: -5px;
-            margin: 0;
+            line-height: 1.2;
+            letter-spacing: 5px;
+            /* ★左へ少し寄せる設定（マイナス値を大きくするとさらに左へ移動します） */
+            margin: 0 0 0 -25px;
             padding: 0;
         }
 
-        /* ==========================================
-           3. 【月日】のフォント・サイズ・【時刻との間隔】調整
-           ========================================== */
+        /* 3. 【月日】のフォント・サイズ調整 */
         #date {
-            /* ★月日のフォント */
             font-family: "Helvetica Neue", Helvetica, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
-            /* ★月日のフォントサイズ */
-            font-size: 110pt;
+            font-size: 140pt;
             font-weight: bold;
             line-height: 1.1;
             letter-spacing: 0px;
-            /* ★時刻と月日の間の間隔：数値を大きくすると間が広がります */
-            margin-top: 20px;
+            margin-top: -70px;
             padding: 0;
             white-space: nowrap;
         }
 
-        /* ==========================================
-           4. 【区切り線（ボーダー）】の太さ・長さ・【上下の間隔】調整
-           ========================================== */
-        .divider {
-            /* ★線の横幅 */
-            width: 90%;
-            /* ★線の太さ */
-            height: 0px;
-            /* ★線の色 */
-            background-color: #00ffcc;
-            border: none;
-            /* ★ボーダー上下の間隔：[上(月日との間)] [右] [下(予定との間)] [左] */
-            margin: 10px auto 20px auto;
-        }
-
-        /* ==========================================
-           5. 【予定メッセージ（マーキー）】のフォント・サイズ・速度調整
-           ========================================== */
+        /* 4. 【予定メッセージ（マーキー）】※JavaScript制御版 */
         .marquee-wrapper {
+            position: relative;
             width: 100%;
+            height: 300px;
             overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
+            margin-top: -15px;
         }
 
         #schedule {
-            display: inline-block;
-            /* ★予定メッセージのフォント */
+            position: absolute;
+            top: 0;
+            left: 1024px;
+            white-space: nowrap;
             font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Helvetica Neue", sans-serif;
-            /* ★予定メッセージのフォントサイズ */
-            font-size: 110pt;
+            font-size: 140pt;
             font-weight: bold;
-            /* ★予定メッセージの文字色（オレンジ） */
             color: #ff9900;
             line-height: 1.15;
-            padding-left: 100%;
-            /* ★流れるスピード（12s = 12秒で1周。数字を小さくすると速く、大きくするとゆっくりになります） */
-            -webkit-animation: marquee 12s linear infinite;
-            animation: marquee 
- linear infinite;
         }
 
-        /* 古いiPadのSafari用アニメーション定義 */
-        @-webkit-keyframes marquee {
-            0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-            100% { -webkit-transform: translate3d(-100%, 0, 0); transform: translate3d(-100%, 0, 0); }
-        }
-        @keyframes marquee {
-            0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-            100% { -webkit-transform: translate3d(-100%, 0, 0); transform: translate3d(-100%, 0, 0); }
-        }
-
-        /* ==========================================
-           （参考）iPadを縦置きにした時の自動縮小設定
-           ========================================== */
+        /* iPadを縦置きにした時の自動縮小設定 */
         @media screen and (max-width: 800px) {
             .clock-container { margin-top: -10px; }
             #time { font-size: 210px; letter-spacing: -2px; }
             #date { font-size: 55pt; margin-top: 25px; }
-            .divider { margin: 20px auto 15px auto; }
+            .marquee-wrapper { margin-top: 25px; height: 95px; }
             #schedule { font-size: 55pt; }
         }
     </style>
@@ -128,72 +84,215 @@
 <body>
 
     <div class="clock-container">
-        <div id="time">00:00</div>
+        <div id="time">0:00</div>
         <div id="date">1/01 日曜日</div>
-        <div class="divider"></div>
-        <!-- マーキー表示エリア -->
         <div class="marquee-wrapper">
             <div id="schedule">予定を読み込み中...</div>
         </div>
     </div>
-
     <script>
         var lastMessage = '';
+        var overrideSchedules = [];
+        var weeklySchedules = [];
+        var xhr = new XMLHttpRequest();
+
+        // スクロール制御用の変数
+        var scheduleEl = document.getElementById('schedule');
+        var wrapperEl = document.querySelector('.marquee-wrapper');
+        var currentX = window.innerWidth || 1024;
+        var textWidth = 0;
+        var scrollSpeed = 4; // ★流れるスピード（大きいほど速い）
+
+        function resetMarqueePosition() {
+            var containerWidth = wrapperEl.offsetWidth || window.innerWidth || 1024;
+            textWidth = scheduleEl.offsetWidth;
+            currentX = containerWidth + 20;
+            scheduleEl.style.left = currentX + 'px';
+        }
+
+        function stepMarquee() {
+            currentX -= scrollSpeed;
+            if (currentX < -(textWidth + 50)) {
+                var containerWidth = wrapperEl.offsetWidth || window.innerWidth || 1024;
+                textWidth = scheduleEl.offsetWidth;
+                currentX = containerWidth + 20;
+            }
+            scheduleEl.style.left = currentX + 'px';
+        }
+
+        // 日時文字列(yyyymmddhhmm)をDateオブジェクトに変換する関数
+        function parseDateTime(str) {
+            if (!str) return null;
+            var digits = str.replace(/[^0-9]/g, '');
+            if (digits.length < 12) return null;
+
+            var year = parseInt(digits.substring(0, 4), 10);
+            var month = parseInt(digits.substring(4, 6), 10) - 1;
+            var day = parseInt(digits.substring(6, 8), 10);
+            var hour = parseInt(digits.substring(8, 10), 10);
+            var minute = parseInt(digits.substring(10, 12), 10);
+
+            return new Date(year, month, day, hour, minute, 0);
+        }
+
+        // 「Sun00:00」などを日曜0:00からの経過分数に変換する関数
+        function parseWeeklyTime(str) {
+            if (!str) return null;
+            var s = str.trim();
+            var dayMap = {
+                'sun': 0,
+                'mon': 1,
+                'tue': 2,
+                'wed': 3,
+                'thu': 4,
+                'fri': 5,
+                'sat': 6
+            };
+            var dayStr = s.substring(0, 3).toLowerCase();
+            if (dayMap[dayStr] === undefined) return null;
+
+            var timePart = s.substring(3).trim();
+            var timeParts = timePart.split(':');
+            if (timeParts.length < 2) return null;
+
+            var hour = parseInt(timeParts[0], 10);
+            var minute = parseInt(timeParts[1], 10);
+            if (isNaN(hour) || isNaN(minute)) return null;
+
+            return (dayMap[dayStr] * 24 * 60) + (hour * 60) + minute;
+        }
+
+        // ipad2yotei.csv を読み込む関数
+        function loadYoteiCSV() {
+            if (xhr.readyState !== 0 && xhr.readyState !== 4) {
+                return;
+            }
+
+            var url = 'ipad2yotei.csv?t=' + new Date().getTime();
+            xhr.open('GET', url, true);
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        var lines = xhr.responseText.split(/\r\n|\n|\r/);
+                        var parsedOpt = [];
+                        var parsedWeekly = [];
+
+                        for (var i = 0; i < lines.length; i++) {
+                            var line = lines[i].trim();
+                            if (!line) continue;
+
+                            var parts = line.split(',');
+                            var firstCol = parts[0].trim();
+
+                            if (firstCol.toLowerCase() === 'opt') {
+                                // 例外予定: opt,開始日時,終了日時,表示データ
+                                if (parts.length >= 4) {
+                                    var start = parseDateTime(parts[1]);
+                                    var end = parseDateTime(parts[2]);
+                                    var text = parts.slice(3).join(',').trim();
+
+                                    if (start && end && text) {
+                                        parsedOpt.push({
+                                            start: start,
+                                            end: end,
+                                            text: text
+                                        });
+                                    }
+                                }
+                            } else {
+                                // 通常予定: 曜日時刻,表示データ
+                                if (parts.length >= 2) {
+                                    var weekMin = parseWeeklyTime(firstCol);
+                                    var wText = parts.slice(1).join(',').trim();
+
+                                    if (weekMin !== null && wText) {
+                                        parsedWeekly.push({
+                                            minutes: weekMin,
+                                            text: wText
+                                        });
+                                    }
+                                }
+                            }
+                        }
+
+                        // 曜日予定を時間順（日曜0:00〜土曜23:59）に並べ替え
+                        parsedWeekly.sort(function(a, b) {
+                            return a.minutes - b.minutes;
+                        });
+
+                        overrideSchedules = parsedOpt;
+                        weeklySchedules = parsedWeekly;
+                        updateClock();
+                    }
+                }
+            };
+            xhr.send();
+        }
 
         function updateClock() {
             var now = new Date();
 
-            // 1行目：時刻（時:分のみ）
-            var hours = ('0' + now.getHours()).slice(-2);
+            // 1行目：時刻（12時間制・1〜12時表示 例: 1:05, 12:30）
+            var rawHours = now.getHours();
+            var displayHours = rawHours % 12;
+            if (displayHours === 0) {
+                displayHours = 12;
+            }
             var minutes = ('0' + now.getMinutes()).slice(-2);
-            document.getElementById('time').innerHTML = hours + ':' + minutes;
+            document.getElementById('time').innerHTML = displayHours + ':' + minutes;
 
-            // 2行目：m/dd ＊曜日 表記（括弧なし、例: 11/12 木曜日）
+            // 2行目：m/dd ＊曜日 表記
             var month = now.getMonth() + 1;
             var day = ('0' + now.getDate()).slice(-2);
-            var daysOfWeek = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+            var daysOfWeek = ['日曜', '月曜', '火曜', '水曜', '木曜', '金曜', '土曜'];
             var dayOfWeek = daysOfWeek[now.getDay()];
             document.getElementById('date').innerHTML = month + '/' + day + ' ' + dayOfWeek;
 
-            // 3行目：曜日ごとの予定判定
-            // 0:日, 1:月, 2:火, 3:水, 4:木, 5:金, 6:土
-            var currentHour = now.getHours();
-            var today = now.getDay();
-            var targetDay = today;
-            var prefix = '今日は';
-
-            // ★切り替え時刻の判定（金曜日(5)は午後3時=15時、それ以外の曜日は11時）
-            var switchHour = (today === 5) ? 15 : 11;
-
-            if (currentHour >= switchHour) {
-                targetDay = (today + 1) % 7;
-                prefix = '明日は';
-            }
-
+            // 3行目：まずCSVの例外予定(opt)に該当する時間帯かチェック
             var message = '';
-            if (targetDay === 0) {
-                // 日曜日
-                message = prefix + '予定なし';
-            } else if (targetDay === 1 || targetDay === 3) {
-                // 月・水曜
-                message = prefix + 'リハビリ　8時45分';
-            } else if (targetDay === 2 || targetDay === 4 || targetDay === 6) {
-                // 火・木・土曜
-                message = prefix + '透析　9時45分';
-            } else if (targetDay === 5) {
-                // 金曜日
-                message = prefix + '訪問看護 13時30分';
+            for (var i = 0; i < overrideSchedules.length; i++) {
+                var item = overrideSchedules[i];
+                if (now >= item.start && now <= item.end) {
+                    message = item.text;
+                    break;
+                }
             }
 
-            // メッセージが切り替わった時だけHTMLを更新
-            if (message !== lastMessage) {
-                document.getElementById('schedule').innerHTML = message;
+            // 例外予定がなければ、CSVの曜日ごとの予定を判定
+            if (message === '' && weeklySchedules.length > 0) {
+                var currentWeekMin = (now.getDay() * 24 * 60) + (now.getHours() * 60) + now.getMinutes();
+                // 週の最初より前の時間帯は週の最後の予定を引き継ぐ
+                var matchedText = weeklySchedules[weeklySchedules.length - 1].text;
+
+                for (var j = 0; j < weeklySchedules.length; j++) {
+                    if (currentWeekMin >= weeklySchedules[j].minutes) {
+                        matchedText = weeklySchedules[j].text;
+                    } else {
+                        break;
+                    }
+                }
+                message = matchedText;
+            }
+
+            // メッセージが変わった時だけHTMLを更新し、右端から再スタート
+            if (message !== '' && message !== lastMessage) {
+                scheduleEl.innerHTML = message;
                 lastMessage = message;
+                resetMarqueePosition();
             }
         }
 
+        // 初回実行
         updateClock();
+        loadYoteiCSV();
+
+        // 約33ミリ秒ごとに文字を滑らかに移動
+        setInterval(stepMarquee, 33);
+        // 1秒ごとに時計と表示判定を更新
         setInterval(updateClock, 1000);
+        // 10秒ごとにipad2yotei.csvを再読み込み
+        setInterval(loadYoteiCSV, 10000);
     </script>
 
 </body>
