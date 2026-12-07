@@ -4,39 +4,39 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link href="/_app/immutable/entry/start.feGqv5BE.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/start.tOlgZYws.js" rel="modulepreload">
 		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/preload-helper.DclECHGd.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/client-entry.C4hDlpFu.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/navigation.Ds7NKKj4.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/client.D6QK_k-R.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/client.svelte.VVRDLUlA.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/url.l-b1H10F.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/preload-helper.DUTjbZNf.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/client-entry.DdwVwhoM.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/navigation.BdTdgo6k.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/client.DsiySrE0.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/client.svelte.D5SMlOgX.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/url.AnAC6DSl.chunk.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/shared.Bbkvzshl.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.BrFrATt9.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BW3XjeSi.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/rolldown-runtime.XKyaHtl9.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/sun.Bc1Yn6vs.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/transitions.D_TsrhK-.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/dist.BIM7_6f9.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/esm.yzIiqduk.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/state.Nb3pNktl.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/legacy.DTvZp_HQ.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/scroll-lock.DFGehVjg.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/create-id.CjcUYieT.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.BoMGtew5.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.DZOGxmHk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/rolldown-runtime.BLXQ4ufn.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/sun.BZImWVu2.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/transitions.B7y_224j.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/dist.BfYu8tvW.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/esm.CnJ85Xyo.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/state.D35VO-qI.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/legacy.J90kCyEu.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/scroll-lock.D3vlrrsV.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/create-id.B80gCctp.chunk.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/is.Bgw_okc4.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/label.CPcCjpWx.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/dist.kwDjnQvx.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/switch.D-McNSUg.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/hidden-input.BVmLxjEp.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/label.DoN5WIX8.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/dist.DMO5siPr.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/switch.CesKU8tB.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/hidden-input.D7CFE_MT.chunk.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/github.CZnOYn4D.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/button.65umCyhe.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/button.CZFOlbGs.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/toggle.CeOz6dEq.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/x.B80482sU.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/popper-layer-force-mount.DdJy26_T.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/roving-focus-group.Dc1FR_oc.chunk.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/43.Bixki5kU.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/button.B0CDMhW8.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/button.GcSq6Wuw.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/toggle.DlmucJQD.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/x.BrTpIDRL.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/popper-layer-force-mount.Du7-HIm9.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/roving-focus-group.BpRHTBeL.chunk.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/43.BTFJC2tZ.js" rel="modulepreload">
 		<!--l50bzx--><link rel="preload" fetchpriority="high" as="image" href="/images/backgrounds/convective_clouds.webp" type="image/webp"/><!----><!--1uha8ag--><link rel="canonical" href="https://open-meteo.com/"/> <meta name="description" content="Open-Source ☀️ Weather API with free access for non-commercial use. No API Key required ✅. Accurate weather forecasts for any location. Open-Meteo provides high-resolution open data ranging from 1 to 11 kilometres from national weather services. With a user-friendly JSON API, integrating weather data has never been easier. Experience the precision and convenience of Open-Meteo's Forecast API for reliable and comprehensive weather information worldwide."/><!----><!--1funsus--><!--[-1--><!--]--> <!----><script>(function setInitialMode({ defaultMode = "system", themeColors, darkClassNames = ["dark"], lightClassNames = [], defaultTheme = "", modeStorageKey = "mode-watcher-mode", themeStorageKey = "mode-watcher-theme" }) {
 	const rootEl = document.documentElement;
 	const mode = localStorage.getItem(modeStorageKey) ?? defaultMode;
@@ -103,16 +103,16 @@
 			
 			<script>
 				{
-					__sveltekit_1lwr5zc = {
+					__sveltekit_slo5k3 = {
 						base: "",
-						version: "691808fab749e040a407fb98ad85a04ad0c051e0"
+						version: "b2242471ffa0ef9a573f7c02c68d3ca2bcd89e2b"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.feGqv5BE.js").then(async (kit) => {
-						kit.init(__sveltekit_1lwr5zc);
-						const app = await import("/_app/immutable/entry/app.BrFrATt9.js");
+					import("/_app/immutable/entry/start.tOlgZYws.js").then(async (kit) => {
+						kit.init(__sveltekit_slo5k3);
+						const app = await import("/_app/immutable/entry/app.BoMGtew5.js");
 						kit.start(app, element, {
 							node_ids: [0, 43],
 							data: [null,null],
