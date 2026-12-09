@@ -103,15 +103,15 @@
 			
 			<script>
 				{
-					__sveltekit_sy1go = {
+					__sveltekit_1xcb9hk = {
 						base: "",
-						version: "11d2aed45c2f757b490e571f10f03eb63d57510c"
+						version: "fcc4303b71a303d1f385279fb1f6f805afde389a"
 					};
 
 					const element = document.currentScript.parentElement;
 
 					import("/_app/immutable/entry/start.tOlgZYws.js").then(async (kit) => {
-						kit.init(__sveltekit_sy1go);
+						kit.init(__sveltekit_1xcb9hk);
 						const app = await import("/_app/immutable/entry/app.BoMGtew5.js");
 						kit.start(app, element, {
 							node_ids: [0, 43],
