@@ -1,28 +1,32 @@
-name: Update Weather Data
+name: Update Weather Forecast
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+    # 毎時 0分 と 30分 に実行（UTC基準ですが30分間隔なので日本でも同じタイミングで動きます）
+    - cron: '0,30 * * * *'
+  workflow_dispatch: # GitHub画面から手動でテスト実行できるようにするボタンを追加
 
 permissions:
-  contents: write
+  contents: write # Weather.txt をリポジトリに書き込む権限を付与
 
 jobs:
   update-weather:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: リポジトリの取得
         uses: actions/checkout@v4
 
-      - name: Fetch weather for Sukagawa (962-0001)
-        run: |
-          mkdir -p clock
-          curl -s "https://open-meteo.com" -o clock/weather.json
+      - name: Pythonのセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
 
-      - name: Commit and push weather.json
+      - name: 天気予報の取得と書き出し
+        run: python get_weather.py
+
+      - name: Weather.txt の更新を保存
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add clock/weather.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update weather" && git push)
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add Weather.txt
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Weather.txt" && git push)
