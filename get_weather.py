@@ -1,4 +1,3 @@
-
 import urllib.request
 import json
 from datetime import datetime, timedelta, timezone
@@ -7,23 +6,21 @@ from datetime import datetime, timedelta, timezone
 LAT = 37.2872
 LON = 140.3725
 
-# Open-Meteo API（正しいエンドポイントURL）
-url = (
-    f"https://open-meteo.com?"
-    f"latitude={LAT}&longitude={LON}&"
-    f"hourly=weather_code,temperature_2m&"
-    f"timezone=Asia%2FTokyo&forecast_days=2"
-)
+# Open-Meteo API のURLを組み立て
+host = "https://open-meteo.com"
+path = "/v1/forecast"
+query = f"latitude={LAT}&longitude={LON}&hourly=weather_code,temperature_2m&timezone=Asia%2FTokyo&forecast_days=2"
+url = "https://" + host + path + "?" + query
 
 req = urllib.request.urlopen(url)
 data = json.loads(req.read().decode("utf-8"))
 
-# 日本時間の現在時刻を取得し、3時間後の「YYYY-MM-DDTHH:00」形式を作る
+# 日本時間の現在時刻から3時間後の文字列を作る
 JST = timezone(timedelta(hours=9))
 target_time = datetime.now(JST) + timedelta(hours=3)
 target_str = target_time.strftime("%Y-%m-%dT%H:00")
 
-# 予報データの中から3時間後のデータを探す
+# 3時間後のデータを検索
 times = data["hourly"]["time"]
 codes = data["hourly"]["weather_code"]
 temps = data["hourly"]["temperature_2m"]
@@ -32,29 +29,28 @@ index = times.index(target_str)
 w_code = codes[index]
 temp = round(temps[index])
 
-# 天気コード（WMOコード）をシンプルな日本語に変換
-def code_to_japanese(code):
-    if code in:
+# 天気コードを日本語に変換
+def code_to_japanese(c):
+    if c == 0 or c == 1:
         return "晴れ"
-    elif code in:
+    elif c == 2 or c == 3:
         return "くもり"
-    elif code in:
+    elif c == 45 or c == 48:
         return "霧"
-    elif code in:
+    elif (51 <= c <= 67) or (80 <= c <= 82):
         return "雨"
-    elif code in:
+    elif (71 <= c <= 77) or (85 <= c <= 86):
         return "雪"
-    elif code in:
+    elif c >= 95:
         return "雷雨"
     else:
-        return "不明"
+        return "くもり"
 
 weather_text = code_to_japanese(w_code)
-
-# 「これから 晴れ 12℃」の形式で Weather.txt に書き出し
 output = f"これから {weather_text} {temp}℃"
 
 with open("Weather.txt", "w", encoding="utf-8") as f:
     f.write(output)
 
 print("出力完了:", output)
+
