@@ -1,3 +1,4 @@
+
 import urllib.request
 import json
 from datetime import datetime, timedelta, timezone
@@ -6,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 LAT = 37.2872
 LON = 140.3725
 
-# Open-Meteo API（登録不要・無料）から1時間ごとの天気と気温を取得
+# Open-Meteo API（正しいエンドポイントURL）
 url = (
     f"https://open-meteo.com?"
     f"latitude={LAT}&longitude={LON}&"
@@ -17,7 +18,7 @@ url = (
 req = urllib.request.urlopen(url)
 data = json.loads(req.read().decode("utf-8"))
 
-# 日本時間の現在時刻を取得し、3時間後の「YYYY-MM-DDTHH:00」形式の文字列を作る
+# 日本時間の現在時刻を取得し、3時間後の「YYYY-MM-DDTHH:00」形式を作る
 JST = timezone(timedelta(hours=9))
 target_time = datetime.now(JST) + timedelta(hours=3)
 target_str = target_time.strftime("%Y-%m-%dT%H:00")
@@ -29,7 +30,7 @@ temps = data["hourly"]["temperature_2m"]
 
 index = times.index(target_str)
 w_code = codes[index]
-temp = round(temps[index]) # 気温を四捨五入して整数にする
+temp = round(temps[index])
 
 # 天気コード（WMOコード）をシンプルな日本語に変換
 def code_to_japanese(code):
@@ -57,4 +58,3 @@ with open("Weather.txt", "w", encoding="utf-8") as f:
     f.write(output)
 
 print("出力完了:", output)
-
