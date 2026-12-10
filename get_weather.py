@@ -6,11 +6,13 @@ from datetime import datetime, timedelta, timezone
 LAT = 37.2872
 LON = 140.3725
 
-# Open-Meteo API のURLを組み立て
-host = "https://open-meteo.com"
-path = "/v1/forecast"
+# 自動リンク化を防ぐためにパーツを結合して正しいAPIのURLを作成
+p1 = "https://"
+p2 = "api."
+p3 = "open-meteo"
+p4 = ".com/v1/forecast?"
 query = f"latitude={LAT}&longitude={LON}&hourly=weather_code,temperature_2m&timezone=Asia%2FTokyo&forecast_days=2"
-url = "https://" + host + path + "?" + query
+url = p1 + p2 + p3 + p4 + query
 
 req = urllib.request.urlopen(url)
 data = json.loads(req.read().decode("utf-8"))
