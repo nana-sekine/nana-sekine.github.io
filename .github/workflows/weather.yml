@@ -2,22 +2,21 @@ name: Update Weather Forecast
 
 on:
   schedule:
-    # 毎時 0分 と 30分 に実行（UTC基準ですが30分間隔なので日本でも同じタイミングで動きます）
     - cron: '0,30 * * * *'
-  workflow_dispatch: # GitHub画面から手動でテスト実行できるようにするボタンを追加
+  workflow_dispatch:
 
 permissions:
-  contents: write # Weather.txt をリポジトリに書き込む権限を付与
+  contents: write
 
 jobs:
   update-weather:
     runs-on: ubuntu-latest
     steps:
       - name: リポジトリの取得
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Pythonのセットアップ
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
