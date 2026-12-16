@@ -1,1 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRコードリーダー</title>
+  <!-- QRコード読み取りライブラリ -->
+  <script src="https://unpkg.com" type="text/javascript"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 15px;
+      text-align: center;
+    }
+    #reader {
+      width: 100%;
+      margin: 0 auto 20px;
+    }
+    .result-box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      text-align: left;
+    }
+    .label {
+      font-weight: bold;
+      color: #555;
+      font-size: 0.9em;
+    }
+    .value {
+      font-size: 1.2em;
+      margin: 5px 0 15px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>QRコードリーダー</h2>
+  
+  <!-- カメラ映像の表示エリア -->
+  <div id="reader"></div>
+
+  <!-- 読み取り結果の表示エリア -->
+  <div class="result-box">
+    <div class="label">読み取り内容：</div>
+    <div id="qr-content" class="value">未読み取り</div>
+
+    <div class="label">タイムスタンプ：</div>
+    <div id="qr-timestamp" class="value">-</div>
+  </div>
+
+  <script>
+    function onScanSuccess(decodedText, decodedResult) {
+      // 現在時刻を取得して日本形式でフォーマット
+      const now = new Date();
+      const timestamp = now.toLocaleString('ja-JP', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      // 画面に反映
+      document.getElementById('qr-content').textContent = decodedText;
+      document.getElementById('qr-timestamp').textContent = timestamp;
+    }
+
+    function onScanFailure(error) {
+      // 読み取り中のエラー（QRコードが映っていない時など）は無視
+    }
+
+    // カメラの初期化と起動
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader",
+      { fps: 10, qrbox: { width: 250, height: 250 } },
+      false
+    );
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+  </script>
+
+</body>
+</html>
 
