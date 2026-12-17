@@ -20,9 +20,11 @@
       flex-direction: column;
       overflow: hidden;
       text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    /* 0. 初期設定（カメラ権限取得）画面 */
+    /* 0. 初期設定（部門選択＆カメラ権限取得）画面 */
     #init-screen {
       flex: 1;
       display: flex;
@@ -30,14 +32,51 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-y: auto;
     }
     #init-screen h2 {
       font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    .dept-box {
+      width: 100%;
+      max-width: 400px;
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 14px;
       margin-bottom: 20px;
+      text-align: left;
+    }
+    .dept-box-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #bbb;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .dept-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      background-color: #2a2a2a;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+    .dept-item:last-child {
+      margin-bottom: 0;
+    }
+    .dept-item input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin-right: 12px;
+      accent-color: #00e676;
     }
     #init-btn {
-      padding: 18px 36px;
-      font-size: 1.3rem;
+      padding: 16px 36px;
+      font-size: 1.25rem;
       font-weight: bold;
       cursor: pointer;
       background-color: #007bff;
@@ -45,28 +84,34 @@
       border: none;
       border-radius: 50px;
       box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+      transition: background-color 0.2s;
+    }
+    #init-btn:disabled {
+      background-color: #444;
+      color: #888;
+      box-shadow: none;
+      cursor: not-allowed;
     }
     #status {
       color: #ff5252;
       font-weight: bold;
-      margin-top: 15px;
+      margin-top: 12px;
     }
 
-    /* 1. 待機画面（上下3等分：出勤 / 日時 / 退勤） */
+    /* 1. 待機画面（上下3等分：出勤 / 日時・部門 / 退勤） */
     #standby-screen {
       display: none;
       flex-direction: column;
       height: 100%;
       width: 100%;
     }
-    /* 上段：出勤ボタン */
     .btn-select-in {
       flex: 1;
       width: 100%;
       background-color: #d32f2f;
       color: #ffffff;
       border: none;
-      font-size: 5rem;
+      font-size: 3.2rem;
       font-weight: bold;
       letter-spacing: 0.2em;
       cursor: pointer;
@@ -75,9 +120,10 @@
       background-color: #b71c1c;
     }
 
-    /* 中段：年月日と時刻（タッチミス防止の余白兼時計） */
+    /* 中段：年月日・時刻・部門名（5秒長押しリセット対応） */
     .standby-center {
-      flex: 1;
+      position: relative;
+      flex: 1.1;
       width: 100%;
       background-color: #1a1a1a;
       color: #ffffff;
@@ -88,34 +134,53 @@
       padding: 10px 16px;
       border-top: 3px solid #333;
       border-bottom: 3px solid #333;
+      overflow: hidden;
+    }
+    /* 長押し進行度バー */
+    #hold-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      width: 0%;
+      background-color: #ff9800;
     }
     #date-display {
-      font-size: 2rem;
+      font-size: 1.35rem;
       font-weight: bold;
       color: #cccccc;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     #clock-display {
-      font-size: 4rem;
+      font-size: 3.2rem;
       font-weight: bold;
       letter-spacing: 0.05em;
       color: #ffffff;
       line-height: 1.1;
     }
-    .standby-guide {
-      font-size: 0.95rem;
-      color: #999999;
+    #dept-display {
       margin-top: 8px;
+      padding: 4px 18px;
+      background-color: #2c2c2c;
+      border: 1px solid #555;
+      border-radius: 50px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #00e676;
+    }
+    .standby-guide {
+      font-size: 0.85rem;
+      color: #888888;
+      margin-top: 6px;
     }
 
-    /* 下段：退勤ボタン */
     .btn-select-out {
       flex: 1;
       width: 100%;
       background-color: #1976d2;
       color: #ffffff;
       border: none;
-      font-size: 5rem;
+      font-size: 3.2rem;
       font-weight: bold;
       letter-spacing: 0.2em;
       cursor: pointer;
@@ -215,13 +280,19 @@
     #result-overlay.show {
       display: flex;
     }
+    .res-dept {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      opacity: 0.95;
+    }
     .res-badge {
       font-size: 2.4rem;
       font-weight: bold;
       padding: 10px 40px;
       border-radius: 50px;
       background-color: rgba(0, 0, 0, 0.25);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       letter-spacing: 0.15em;
     }
     .res-data {
@@ -243,21 +314,27 @@
 </head>
 <body>
 
-  <!-- 0. 初期起動画面（最初の1回だけタップ） -->
+  <!-- 0. 初期起動画面（部門選択ラジオボタン） -->
   <div id="init-screen">
-    <h2>出退勤リーダー</h2>
-    <button id="init-btn">システムを起動する</button>
+    <h2>出退勤リーダー初期設定</h2>
+    <div class="dept-box">
+      <div class="dept-box-title">設置する部門を選択してください</div>
+      <div id="dept-list"></div>
+    </div>
+    <button id="init-btn" disabled>部門を選択してください</button>
     <div id="status"></div>
   </div>
 
-  <!-- 1. 待機画面（上下3等分：出勤 / 年月日・時刻 / 退勤） -->
+  <!-- 1. 待機画面（上下3等分：出勤 / 日時・部門 / 退勤） -->
   <div id="standby-screen">
     <button id="btn-start-in" class="btn-select-in">出 勤</button>
 
-    <div class="standby-center">
+    <div id="standby-center" class="standby-center">
       <div id="date-display">----年--月--日 (-)</div>
       <div id="clock-display">--:--:--</div>
+      <div id="dept-display">部門未設定</div>
       <div class="standby-guide">ボタンを押してコードをかざしてください</div>
+      <div id="hold-progress"></div>
     </div>
 
     <button id="btn-start-out" class="btn-select-out">退 勤</button>
@@ -276,6 +353,7 @@
 
   <!-- 3. 結果表示画面（2秒間） -->
   <div id="result-overlay">
+    <div id="res-dept" class="res-dept"></div>
     <div id="res-badge" class="res-badge">出 勤</div>
     <div id="res-data" class="res-data"></div>
     <div id="res-time" class="res-time"></div>
@@ -309,16 +387,31 @@
 
 
 
-  </script>
+   </script>
 
   <script>
+    // ★ ここで7つの部門名を自由に変更できます ★
+    const DEPARTMENTS = [
+      'ニューワーク',
+      '須賀川',
+      '郡山',
+      '福島',
+      '鏡石',
+      '矢吹',
+      '白河'
+    ];
+
     const initScreen = document.getElementById('init-screen');
+    const deptList = document.getElementById('dept-list');
     const initBtn = document.getElementById('init-btn');
     const statusDiv = document.getElementById('status');
 
     const standbyScreen = document.getElementById('standby-screen');
+    const standbyCenter = document.getElementById('standby-center');
+    const holdProgress = document.getElementById('hold-progress');
     const dateDisplay = document.getElementById('date-display');
     const clockDisplay = document.getElementById('clock-display');
+    const deptDisplay = document.getElementById('dept-display');
     const btnStartIn = document.getElementById('btn-start-in');
     const btnStartOut = document.getElementById('btn-start-out');
 
@@ -327,13 +420,38 @@
     const cancelScanBtn = document.getElementById('cancel-scan-btn');
 
     const resultOverlay = document.getElementById('result-overlay');
+    const resDept = document.getElementById('res-dept');
     const resBadge = document.getElementById('res-badge');
     const resData = document.getElementById('res-data');
     const resTime = document.getElementById('res-time');
 
+    let selectedDepartment = '';
     let currentMode = null;
     let isScanning = false;
     let scanTimeoutTimer = null;
+    let codeReader = null;
+    let isCameraInitialized = false;
+
+    // 7つの部門ラジオボタンを動的に生成（デフォルト未選択）
+    DEPARTMENTS.forEach((deptName, index) => {
+      const label = document.createElement('label');
+      label.className = 'dept-item';
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'department';
+      radio.value = deptName;
+
+      radio.addEventListener('change', () => {
+        selectedDepartment = radio.value;
+        initBtn.disabled = false;
+        initBtn.textContent = `「${selectedDepartment}」で起動`;
+      });
+
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(deptName));
+      deptList.appendChild(label);
+    });
 
     // 待機画面の年月日・曜日・デジタル時計を1秒ごとに更新
     function updateClock() {
@@ -380,6 +498,55 @@
       standbyScreen.style.display = 'flex';
     }
 
+    // 中段エリアの5秒長押しで初期画面へ戻る処理
+    let holdTimer = null;
+    let holdAnimFrame = null;
+    let holdStartTime = 0;
+    const HOLD_DURATION = 5000; // 5秒
+
+    function startHold(e) {
+      if (e.type === 'touchstart') e.preventDefault();
+      holdStartTime = Date.now();
+
+      function updateProgress() {
+        const elapsed = Date.now() - holdStartTime;
+        const percent = Math.min((elapsed / HOLD_DURATION) * 100, 100);
+        holdProgress.style.width = percent + '%';
+
+        if (elapsed < HOLD_DURATION) {
+          holdAnimFrame = requestAnimationFrame(updateProgress);
+        }
+      }
+      holdAnimFrame = requestAnimationFrame(updateProgress);
+
+      holdTimer = setTimeout(() => {
+        playBeep(660, 0.25);
+        cancelHold();
+        // 初期画面へ戻る
+        standbyScreen.style.display = 'none';
+        initScreen.style.display = 'flex';
+      }, HOLD_DURATION);
+    }
+
+    function cancelHold() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      if (holdAnimFrame) {
+        cancelAnimationFrame(holdAnimFrame);
+        holdAnimFrame = null;
+      }
+      holdProgress.style.width = '0%';
+    }
+
+    standbyCenter.addEventListener('touchstart', startHold, { passive: false });
+    standbyCenter.addEventListener('touchend', cancelHold);
+    standbyCenter.addEventListener('touchcancel', cancelHold);
+    standbyCenter.addEventListener('mousedown', startHold);
+    standbyCenter.addEventListener('mouseup', cancelHold);
+    standbyCenter.addEventListener('mouseleave', cancelHold);
+
     // 出勤・退勤ボタンを押して読み取り画面へ移行
     function startScanMode(mode) {
       currentMode = mode;
@@ -406,8 +573,20 @@
 
     // 最初の起動ボタン
     initBtn.addEventListener('click', async () => {
+      if (!selectedDepartment) return;
+
       if (typeof ZXing === 'undefined') {
         statusDiv.textContent = 'エラー：ZXingライブラリが正しく貼り付けられていません。';
+        return;
+      }
+
+      // 部門名を待機画面に反映
+      deptDisplay.textContent = selectedDepartment;
+
+      // すでにカメラが初期化済み（長押しで戻って部門だけ変えた場合）は即座に待機画面へ
+      if (isCameraInitialized) {
+        initScreen.style.display = 'none';
+        standbyScreen.style.display = 'flex';
         return;
       }
 
@@ -416,7 +595,7 @@
       initBtn.textContent = 'カメラ準備中...';
 
       try {
-        const codeReader = new ZXing.BrowserMultiFormatReader();
+        codeReader = new ZXing.BrowserMultiFormatReader();
         const constraints = {
           video: {
             facingMode: 'user',
@@ -446,11 +625,17 @@
             });
 
             resultOverlay.style.backgroundColor = currentMode === '出勤' ? '#d32f2f' : '#1976d2';
+            resDept.textContent = selectedDepartment;
             resBadge.textContent = currentMode;
             resData.textContent = result.text;
             resTime.textContent = timestamp;
 
-            console.log('打刻記録:', { 区分: currentMode, ID: result.text, 時刻: timestamp });
+            console.log('打刻記録:', {
+              部門: selectedDepartment,
+              区分: currentMode,
+              ID: result.text,
+              時刻: timestamp
+            });
 
             resultOverlay.classList.add('show');
             setTimeout(() => {
@@ -459,12 +644,13 @@
           }
         });
 
+        isCameraInitialized = true;
         initScreen.style.display = 'none';
         standbyScreen.style.display = 'flex';
       } catch (err) {
         statusDiv.textContent = 'カメラを起動できませんでした: ' + err.message;
         initBtn.disabled = false;
-        initBtn.textContent = 'システムを起動する';
+        initBtn.textContent = `「${selectedDepartment}」で起動`;
       }
     });
   </script>
@@ -472,4 +658,3 @@
 </body>
 </html>
 
-	  
