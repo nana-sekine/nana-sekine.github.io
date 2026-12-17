@@ -18,25 +18,123 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
       text-align: center;
     }
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 12px;
-      color: #eee;
+
+    /* 初期設定（カメラ権限取得）画面 */
+    #init-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
+    #init-screen h2 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    #init-btn {
+      padding: 18px 36px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+    }
+    #status {
+      color: #ff5252;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    /* 1. 待機画面（出勤・退勤ボタン選択） */
+    #standby-screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+    }
+    .standby-header {
+      padding: 16px;
+      background-color: #1e1e1e;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #eee;
+      border-bottom: 1px solid #333;
+    }
+    #clock-display {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-top: 4px;
+      color: #fff;
+    }
+    .btn-select-in {
+      flex: 1;
+      width: 100%;
+      background-color: #d32f2f;
+      color: #ffffff;
+      border: none;
+      font-size: 3.2rem;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+    }
+    .btn-select-in:active {
+      background-color: #b71c1c;
+    }
+    .btn-select-out {
+      flex: 1;
+      width: 100%;
+      background-color: #1976d2;
+      color: #ffffff;
+      border: none;
+      font-size: 3.2rem;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      border-top: 4px solid #111;
+    }
+    .btn-select-out:active {
+      background-color: #0d47a1;
+    }
+
+    /* 2. カメラ読み取り画面 */
+    #scan-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      padding: 15px;
+    }
+    #scan-mode-banner {
+      width: 92vw;
+      max-width: 500px;
+      padding: 12px;
+      font-size: 1.6rem;
+      font-weight: bold;
+      border-radius: 12px 12px 0 0;
+      color: #fff;
+    }
+    .mode-in { background-color: #d32f2f; }
+    .mode-out { background-color: #1976d2; }
+
     .camera-wrapper {
       position: relative;
       width: 92vw;
       max-width: 500px;
       aspect-ratio: 3 / 4;
       background: #000;
-      border-radius: 16px;
+      border-radius: 0 0 16px 16px;
       overflow: hidden;
       border: 2px solid #444;
+      border-top: none;
     }
     video {
       width: 100%;
@@ -60,33 +158,25 @@
       position: absolute;
       bottom: 15px;
       width: 100%;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: bold;
       color: #fff;
       text-shadow: 0 1px 4px rgba(0,0,0,0.8);
       pointer-events: none;
     }
-    #start-btn {
-      padding: 16px 32px;
-      font-size: 1.2rem;
-      font-weight: bold;
-      cursor: pointer;
-      background-color: #007bff;
-      color: white;
+    #cancel-scan-btn {
+      margin-top: 15px;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      background-color: #444;
+      color: #fff;
       border: none;
       border-radius: 50px;
-      margin-bottom: 15px;
-      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
-    }
-    #status {
-      color: #ff5252;
-      font-weight: bold;
-      margin-bottom: 10px;
-      padding: 0 15px;
+      cursor: pointer;
     }
 
-    /* 読み取り成功時の3分割全画面オーバーレイ */
-    #overlay {
+    /* 3. 読み取り完了（2秒間全画面表示）オーバーレイ */
+    #result-overlay {
       position: fixed;
       top: 0;
       left: 0;
@@ -95,124 +185,81 @@
       height: 100dvh;
       display: none;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
       z-index: 9999;
-      background-color: #222;
+      color: #fff;
     }
-    #overlay.show {
+    #result-overlay.show {
       display: flex;
     }
-
-    /* 上段：出勤ボタン（赤背景） */
-    .btn-in {
-      flex: 1;
-      width: 100%;
-      background-color: #d32f2f;
-      color: #ffffff;
-      border: none;
-      font-size: 2.8rem;
+    .res-badge {
+      font-size: 2.4rem;
       font-weight: bold;
-      letter-spacing: 0.2em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.1s;
+      padding: 10px 40px;
+      border-radius: 50px;
+      background-color: rgba(0, 0, 0, 0.25);
+      margin-bottom: 28px;
+      letter-spacing: 0.15em;
     }
-    .btn-in:active {
-      background-color: #b71c1c;
-    }
-
-    /* 中段：読み取りデータとタイムスタンプ */
-    .center-info {
-      flex: 1.1;
-      width: 100%;
-      background-color: #ffffff;
-      color: #111111;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      border-top: 3px solid #ddd;
-      border-bottom: 3px solid #ddd;
-      position: relative;
-    }
-    .overlay-content {
-      font-size: 2.2rem;
+    .res-data {
+      font-size: 2.8rem;
       font-weight: bold;
       word-break: break-all;
-      margin-bottom: 12px;
+      margin-bottom: 24px;
       line-height: 1.25;
-      color: #111;
     }
-    .overlay-time {
-      font-size: 1.5rem;
+    .res-time {
+      font-size: 1.9rem;
       font-weight: bold;
-      background: #f0f0f0;
-      color: #333;
-      padding: 8px 20px;
-      border-radius: 8px;
-    }
-    .btn-cancel {
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      background: #e0e0e0;
-      color: #555;
-      border: none;
-      border-radius: 4px;
-      padding: 4px 10px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* 下段：退勤ボタン（青背景） */
-    .btn-out {
-      flex: 1;
-      width: 100%;
-      background-color: #1976d2;
-      color: #ffffff;
-      border: none;
-      font-size: 2.8rem;
-      font-weight: bold;
-      letter-spacing: 0.2em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.1s;
-    }
-    .btn-out:active {
-      background-color: #0d47a1;
+      background-color: #ffffff;
+      color: #111111;
+      padding: 12px 28px;
+      border-radius: 12px;
     }
   </style>
 </head>
 <body>
 
-  <h2>出退勤リーダー01</h2>
-  <div id="status"></div>
-  <button id="start-btn">リーダーを起動する</button>
-
-  <div class="camera-wrapper" id="camera-container" style="display:none;">
-    <video id="video" playsinline autoplay muted></video>
-    <div class="guide-box"></div>
-    <div class="guide-text">枠内にコードをかざしてください</div>
+  <!-- 0. 初期起動画面（最初の1回だけタップ） -->
+  <div id="init-screen">
+    <h2>出退勤リーダー</h2>
+    <button id="init-btn">システムを起動する</button>
+    <div id="status"></div>
   </div>
 
-  <!-- 3分割オーバーレイ画面 -->
-  <div id="overlay">
-    <button id="btn-in" class="btn-in">出 勤</button>
-
-    <div class="center-info">
-      <button id="btn-cancel" class="btn-cancel">取消</button>
-      <div id="overlay-content" class="overlay-content"></div>
-      <div id="overlay-time" class="overlay-time"></div>
+  <!-- 1. 待機画面（出勤・退勤の選択） -->
+  <div id="standby-screen">
+    <div class="standby-header">
+      <div>ボタンを押してコードをかざしてください</div>
+      <div id="clock-display">--:--:--</div>
     </div>
+    <button id="btn-start-in" class="btn-select-in">出 勤</button>
+    <button id="btn-start-out" class="btn-select-out">退 勤</button>
+  </div>
 
-    <button id="btn-out" class="btn-out">退 勤</button>
+  <!-- 2. カメラ読み取り画面 -->
+  <div id="scan-screen">
+    <div id="scan-mode-banner">出 勤 読 み 取 り 中</div>
+    <div class="camera-wrapper">
+      <video id="video" playsinline autoplay muted></video>
+      <div class="guide-box"></div>
+      <div class="guide-text">枠内にコードをかざしてください</div>
+    </div>
+    <button id="cancel-scan-btn">キャンセル（戻る）</button>
+  </div>
+
+  <!-- 3. 結果表示画面（2秒間） -->
+  <div id="result-overlay">
+    <div id="res-badge" class="res-badge">出 勤</div>
+    <div id="res-data" class="res-data"></div>
+    <div id="res-time" class="res-time"></div>
   </div>
 
   <script>
+
+
 
 
 
@@ -223,23 +270,48 @@
 
 
 	
-     </script>
+
+
+
+
+
+
+  </script>
 
   <script>
-    const startBtn = document.getElementById('start-btn');
-    const cameraContainer = document.getElementById('camera-container');
+    const initScreen = document.getElementById('init-screen');
+    const initBtn = document.getElementById('init-btn');
     const statusDiv = document.getElementById('status');
-    const overlay = document.getElementById('overlay');
-    const overlayContent = document.getElementById('overlay-content');
-    const overlayTime = document.getElementById('overlay-time');
-    const btnIn = document.getElementById('btn-in');
-    const btnOut = document.getElementById('btn-out');
-    const btnCancel = document.getElementById('btn-cancel');
 
-    let isPaused = false;
-    let currentRecord = null;
+    const standbyScreen = document.getElementById('standby-screen');
+    const clockDisplay = document.getElementById('clock-display');
+    const btnStartIn = document.getElementById('btn-start-in');
+    const btnStartOut = document.getElementById('btn-start-out');
 
-    // ビープ音（周波数と長さを指定可能）
+    const scanScreen = document.getElementById('scan-screen');
+    const scanModeBanner = document.getElementById('scan-mode-banner');
+    const cancelScanBtn = document.getElementById('cancel-scan-btn');
+
+    const resultOverlay = document.getElementById('result-overlay');
+    const resBadge = document.getElementById('res-badge');
+    const resData = document.getElementById('res-data');
+    const resTime = document.getElementById('res-time');
+
+    let currentMode = null; // '出勤' または '退勤'
+    let isScanning = false;
+    let scanTimeoutTimer = null;
+
+    // 待機画面のデジタル時計を1秒ごとに更新
+    setInterval(() => {
+      const now = new Date();
+      clockDisplay.textContent = now.toLocaleTimeString('ja-JP', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+    }, 1000);
+
+    // ビープ音
     function playBeep(freq = 1046.5, duration = 0.12) {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -252,39 +324,57 @@
       } catch (e) {}
     }
 
-    // 待機状態へ戻る処理
-    function resetToStandby(type) {
-      if (type) {
-        // 決定音を鳴らす（出勤は高め、退勤は少し低め）
-        playBeep(type === '出勤' ? 1318.5 : 880, 0.15);
-        console.log('確定データ:', { type, ...currentRecord });
+    // 待機画面へ戻る処理
+    function returnToStandby() {
+      isScanning = false;
+      currentMode = null;
+      if (scanTimeoutTimer) {
+        clearTimeout(scanTimeoutTimer);
+        scanTimeoutTimer = null;
       }
-      currentRecord = null;
-      overlay.classList.remove('show');
-      
-      // ボタン押下直後の誤再読み取りを防ぐため0.5秒後にスキャン再開
-      setTimeout(() => {
-        isPaused = false;
-      }, 500);
+      resultOverlay.classList.remove('show');
+      scanScreen.style.display = 'none';
+      standbyScreen.style.display = 'flex';
     }
 
-    btnIn.addEventListener('click', () => resetToStandby('出勤'));
-    btnOut.addEventListener('click', () => resetToStandby('退勤'));
-    btnCancel.addEventListener('click', () => resetToStandby(null));
+    // 出勤・退勤ボタンを押して読み取り画面へ移行
+    function startScanMode(mode) {
+      currentMode = mode;
+      playBeep(880, 0.08);
 
-    startBtn.addEventListener('click', async () => {
+      scanModeBanner.textContent = `${mode} 読み取り中`;
+      scanModeBanner.className = mode === '出勤' ? 'mode-in' : 'mode-out';
+
+      standbyScreen.style.display = 'none';
+      scanScreen.style.display = 'flex';
+      isScanning = true;
+
+      // ボタンを押したまま放置された場合、15秒で自動的に待機画面へ戻す安全装置
+      if (scanTimeoutTimer) clearTimeout(scanTimeoutTimer);
+      scanTimeoutTimer = setTimeout(() => {
+        if (isScanning) {
+          returnToStandby();
+        }
+      }, 15000);
+    }
+
+    btnStartIn.addEventListener('click', () => startScanMode('出勤'));
+    btnStartOut.addEventListener('click', () => startScanMode('退勤'));
+    cancelScanBtn.addEventListener('click', () => returnToStandby());
+
+    // 最初の起動ボタン（カメラをバックグラウンドで常時準備状態にする）
+    initBtn.addEventListener('click', async () => {
       if (typeof ZXing === 'undefined') {
         statusDiv.textContent = 'エラー：ZXingライブラリが正しく貼り付けられていません。';
         return;
       }
 
       statusDiv.textContent = '';
-      startBtn.style.display = 'none';
-      cameraContainer.style.display = 'block';
+      initBtn.disabled = true;
+      initBtn.textContent = 'カメラ準備中...';
 
       try {
         const codeReader = new ZXing.BrowserMultiFormatReader();
-        
         const constraints = {
           video: {
             facingMode: 'user',
@@ -294,9 +384,16 @@
         };
 
         await codeReader.decodeFromConstraints(constraints, 'video', (result, err) => {
-          if (result && !isPaused) {
-            isPaused = true;
-            playBeep(1046.5, 0.1);
+          // 読み取りモード中（isScanning === true）の時だけ反応する
+          if (result && isScanning && currentMode) {
+            isScanning = false;
+            if (scanTimeoutTimer) {
+              clearTimeout(scanTimeoutTimer);
+              scanTimeoutTimer = null;
+            }
+
+            // 完了音（出勤は高め、退勤は少し低め）
+            playBeep(currentMode === '出勤' ? 1318.5 : 880, 0.15);
 
             const now = new Date();
             const timestamp = now.toLocaleString('ja-JP', {
@@ -308,23 +405,37 @@
               second: '2-digit'
             });
 
-            currentRecord = {
-              id: result.text,
-              timestamp: timestamp
-            };
+            // 結果画面のセット（出勤は赤背景、退勤は青背景）
+            resultOverlay.style.backgroundColor = currentMode === '出勤' ? '#d32f2f' : '#1976d2';
+            resBadge.textContent = currentMode;
+            resData.textContent = result.text;
+            resTime.textContent = timestamp;
 
-            overlayContent.textContent = result.text;
-            overlayTime.textContent = timestamp;
-            overlay.classList.add('show');
+            console.log('打刻記録:', { 区分: currentMode, ID: result.text, 時刻: timestamp });
+
+            // 結果画面を2秒間表示してから待機画面へ戻る
+            resultOverlay.classList.add('show');
+            setTimeout(() => {
+              returnToStandby();
+            }, 2000);
           }
         });
+
+        // 準備完了後、出勤・退勤の待機画面へ切り替え
+        initScreen.style.display = 'none';
+        standbyScreen.style.display = 'flex';
       } catch (err) {
-        statusDiv.textContent = '前面カメラを起動できませんでした: ' + err.message;
-        startBtn.style.display = 'inline-block';
-        cameraContainer.style.display = 'none';
+        statusDiv.textContent = 'カメラを起動できませんでした: ' + err.message;
+        initBtn.disabled = false;
+        initBtn.textContent = 'システムを起動する';
       }
     });
   </script>
 
 </body>
 </html>
+
+
+
+
+	  
