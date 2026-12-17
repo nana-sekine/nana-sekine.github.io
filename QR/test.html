@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QRコードリーダー</title>
-  <!-- QRコード読み取りライブラリ -->
-  <script src="https://unpkg.com" type="text/javascript"></script>
+  <!-- 正しいCDNのURLを指定 -->
+  <script src="https://unpkg.com"></script>
   <style>
     body {
       font-family: sans-serif;
@@ -41,10 +41,8 @@
 
   <h2>QRコードリーダー</h2>
   
-  <!-- カメラ映像の表示エリア -->
   <div id="reader"></div>
 
-  <!-- 読み取り結果の表示エリア -->
   <div class="result-box">
     <div class="label">読み取り内容：</div>
     <div id="qr-content" class="value">未読み取り</div>
@@ -55,7 +53,6 @@
 
   <script>
     function onScanSuccess(decodedText, decodedResult) {
-      // 現在時刻を取得して日本形式でフォーマット
       const now = new Date();
       const timestamp = now.toLocaleString('ja-JP', {
         year: 'numeric',
@@ -66,19 +63,18 @@
         second: '2-digit'
       });
 
-      // 画面に反映
       document.getElementById('qr-content').textContent = decodedText;
       document.getElementById('qr-timestamp').textContent = timestamp;
     }
 
     function onScanFailure(error) {
-      // 読み取り中のエラー（QRコードが映っていない時など）は無視
+      // 読み取り待機中のエラーは無視
     }
 
-    // カメラの初期化と起動
+    // Pentium E6300向けにfpsを5に抑えて負荷を軽減
     let html5QrcodeScanner = new Html5QrcodeScanner(
       "reader",
-      { fps: 10, qrbox: { width: 250, height: 250 } },
+      { fps: 5, qrbox: { width: 250, height: 250 } },
       false
     );
     html5QrcodeScanner.render(onScanSuccess, onScanFailure);
@@ -86,4 +82,3 @@
 
 </body>
 </html>
-
