@@ -10180,7 +10180,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /******/ ])["default"];
 });
 
-  </script>
+//************************************************************************************
+//************************************************************************************
+//************************************************************************************
+	  
+
+    </script>
 
   <script>
     const video = document.getElementById('video');
@@ -10192,6 +10197,27 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     const timestampDiv = document.getElementById('qr-timestamp');
 
     let scanning = false;
+    let scanCount = 0;
+    let isMirrored = false;
+
+    // 左右反転ボタンとデバッグ表示を動的に追加
+    const mirrorBtn = document.createElement('button');
+    mirrorBtn.textContent = '映像の左右反転を切り替え';
+    mirrorBtn.style.marginLeft = '10px';
+    mirrorBtn.style.backgroundColor = '#6c757d';
+    mirrorBtn.style.display = 'none';
+    startBtn.parentNode.insertBefore(mirrorBtn, startBtn.nextSibling);
+
+    const debugDiv = document.createElement('div');
+    debugDiv.style.fontSize = '0.85em';
+    debugDiv.style.color = '#666';
+    debugDiv.style.marginBottom = '10px';
+    video.parentNode.insertBefore(debugDiv, video.nextSibling);
+
+    mirrorBtn.addEventListener('click', () => {
+      isMirrored = !isMirrored;
+      video.style.transform = isMirrored ? 'scaleX(-1)' : 'none';
+    });
 
     startBtn.addEventListener('click', async () => {
       if (typeof jsQR === 'undefined') {
@@ -10210,10 +10236,16 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
           audio: false
         });
         video.srcObject = stream;
-        startBtn.disabled = true;
-        startBtn.textContent = 'カメラ起動中...';
-        scanning = true;
-        scanLoop();
+        
+        // 映像のメタデータ読み込み完了を確実に待つ
+        video.onloadedmetadata = () => {
+          video.play();
+          startBtn.disabled = true;
+          startBtn.textContent = 'カメラ起動中';
+          mirrorBtn.style.display = 'inline-block';
+          scanning = true;
+          scanLoop();
+        };
       } catch (err) {
         statusDiv.textContent = 'カメラを起動できませんでした: ' + err.message;
       }
@@ -10222,14 +10254,18 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     function scanLoop() {
       if (!scanning) return;
 
-      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0) {
+        scanCount++;
+        debugDiv.textContent = `スキャン稼働中... (${scanCount}回目 / 解像度: ${video.videoWidth}x${video.videoHeight})`;
+
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         
         const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        // 黒背景に白QRなどの反転コードも読めるように 'attemptBoth' に変更
         const code = jsQR(imageData.data, imageData.width, imageData.height, {
-          inversionAttempts: 'dontInvert'
+          inversionAttempts: 'attemptBoth'
         });
 
         if (code && code.data) {
@@ -10245,13 +10281,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 
           contentDiv.textContent = code.data;
           timestampDiv.textContent = timestamp;
+          debugDiv.style.color = '#28a745';
+          debugDiv.textContent = '★ 読み取り成功！';
         }
       }
-      setTimeout(scanLoop, 250);
+      setTimeout(scanLoop, 300);
     }
   </script>
 
 </body>
 </html>
-
-    
