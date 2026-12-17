@@ -2,114 +2,160 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR・バーコードリーダー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>出退勤QR・バーコードリーダー</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: sans-serif;
-      max-width: 640px;
-      margin: 15px auto;
-      padding: 0 15px;
+      background-color: #111;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       text-align: center;
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #eee;
     }
     .camera-wrapper {
       position: relative;
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto 10px;
+      width: 92vw;
+      max-width: 500px;
+      aspect-ratio: 3 / 4;
       background: #000;
-      border-radius: 8px;
+      border-radius: 16px;
       overflow: hidden;
+      border: 2px solid #444;
     }
     video {
       width: 100%;
-      display: block;
+      height: 100%;
+      object-fit: cover;
+      /* インカメラでも鏡のように自然にかざせるよう左右反転表示（解析には影響しません） */
+      transform: scaleX(-1);
     }
-    /* 位置合わせ用の照準ガイド枠 */
     .guide-box {
       position: absolute;
       top: 50%;
       left: 50%;
       width: 75%;
-      height: 55%;
+      height: 45%;
       transform: translate(-50%, -50%);
-      border: 3px solid rgba(255, 60, 60, 0.85);
-      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
-      border-radius: 8px;
+      border: 4px solid #00e676;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+      border-radius: 12px;
       pointer-events: none;
     }
-    .guide-line {
+    .guide-text {
       position: absolute;
-      top: 50%;
-      left: 5%;
-      width: 90%;
-      height: 2px;
-      background-color: rgba(255, 60, 60, 0.7);
+      bottom: 15px;
+      width: 100%;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      pointer-events: none;
     }
     button {
-      padding: 10px 20px;
-      font-size: 15px;
+      padding: 16px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
       cursor: pointer;
       background-color: #007bff;
       color: white;
       border: none;
-      border-radius: 6px;
-      margin: 0 5px 15px;
-    }
-    button:disabled {
-      background-color: #ccc;
-    }
-    #mirror-btn {
-      background-color: #6c757d;
-    }
-    .result-box {
-      border: 1px solid #ccc;
-      padding: 15px;
-      border-radius: 8px;
-      background-color: #f9f9f9;
-      text-align: left;
-    }
-    .label {
-      font-weight: bold;
-      color: #555;
-      font-size: 0.9em;
-    }
-    .value {
-      font-size: 1.2em;
-      margin: 5px 0 15px;
-      word-break: break-all;
+      border-radius: 50px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
     }
     #status {
-      color: #d9534f;
+      color: #ff5252;
       font-weight: bold;
       margin-bottom: 10px;
+      padding: 0 15px;
+    }
+
+    /* 読み取り成功時の全画面表示オーバーレイ */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #00c853;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+    #overlay.show {
+      display: flex;
+    }
+    .overlay-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 8px 24px;
+      border-radius: 50px;
+    }
+    .overlay-content {
+      font-size: 2.6rem;
+      font-weight: bold;
+      word-break: break-all;
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+    .overlay-time {
+      font-size: 2rem;
+      font-weight: bold;
+      background: #ffffff;
+      color: #008e3a;
+      padding: 12px 24px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+    .overlay-countdown {
+      font-size: 1.1rem;
+      opacity: 0.9;
     }
   </style>
 </head>
 <body>
 
-  <h2>QR・バーコードリーダー</h2>
+  <h2>出退勤リーダー</h2>
   <div id="status"></div>
+  <button id="start-btn">リーダーを起動する</button>
 
-  <button id="start-btn">カメラを起動する</button>
-  <button id="mirror-btn" style="display:none;">映像の左右反転</button>
-
-  <div class="camera-wrapper">
+  <div class="camera-wrapper" id="camera-container" style="display:none;">
     <video id="video" playsinline autoplay muted></video>
-    <div class="guide-box">
-      <div class="guide-line"></div>
-    </div>
+    <div class="guide-box"></div>
+    <div class="guide-text">枠内にコードをかざしてください</div>
   </div>
 
-  <div class="result-box">
-    <div class="label">読み取り内容（種類）：</div>
-    <div id="qr-content" class="value">未読み取り</div>
-
-    <div class="label">タイムスタンプ：</div>
-    <div id="qr-timestamp" class="value">-</div>
+  <!-- 読み取り結果の全画面表示 -->
+  <div id="overlay">
+    <div class="overlay-title">読み取り完了</div>
+    <div id="overlay-content" class="overlay-content"></div>
+    <div id="overlay-time" class="overlay-time"></div>
+    <div id="overlay-countdown" class="overlay-countdown">3秒後に元の画面に戻ります...</div>
   </div>
 
   <script>
+
 
 
 
@@ -118,35 +164,31 @@
 
 
 	
-  </script>
+   </script>
 
   <script>
-    const video = document.getElementById('video');
     const startBtn = document.getElementById('start-btn');
-    const mirrorBtn = document.getElementById('mirror-btn');
+    const cameraContainer = document.getElementById('camera-container');
     const statusDiv = document.getElementById('status');
-    const contentDiv = document.getElementById('qr-content');
-    const timestampDiv = document.getElementById('qr-timestamp');
+    const overlay = document.getElementById('overlay');
+    const overlayContent = document.getElementById('overlay-content');
+    const overlayTime = document.getElementById('overlay-time');
+    const overlayCountdown = document.getElementById('overlay-countdown');
 
-    let isMirrored = false;
+    let isPaused = false;
 
-    // 読み取り成功時のビープ音（PCスピーカーから小さく鳴ります）
+    // 読み取り成功時のビープ音
     function playBeep() {
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const oscillator = audioCtx.createOscillator();
         oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(880, audioCtx.currentTime);
+        oscillator.frequency.setValueAtTime(1046.5, audioCtx.currentTime); // 高めの「ピッ」
         oscillator.connect(audioCtx.destination);
         oscillator.start();
-        oscillator.stop(audioCtx.currentTime + 0.1);
+        oscillator.stop(audioCtx.currentTime + 0.12);
       } catch (e) {}
     }
-
-    mirrorBtn.addEventListener('click', () => {
-      isMirrored = !isMirrored;
-      video.style.transform = isMirrored ? 'scaleX(-1)' : 'none';
-    });
 
     startBtn.addEventListener('click', async () => {
       if (typeof ZXing === 'undefined') {
@@ -155,24 +197,27 @@
       }
 
       statusDiv.textContent = '';
-      startBtn.disabled = true;
-      startBtn.textContent = 'カメラ起動中...';
+      startBtn.style.display = 'none';
+      cameraContainer.style.display = 'block';
 
       try {
-        // QRコードと各種バーコード（JAN/EAN, CODE128, CODE39, ITFなど）を自動判別
         const codeReader = new ZXing.BrowserMultiFormatReader();
         
-        // カメラ映像を取得（ピント精度を上げるためHD解像度を優先要求）
+        // 前面カメラ（user）を指定
         const constraints = {
           video: {
-            facingMode: 'environment',
+            facingMode: 'user',
             width: { ideal: 1280 },
             height: { ideal: 720 }
           }
         };
 
         await codeReader.decodeFromConstraints(constraints, 'video', (result, err) => {
-          if (result) {
+          // 結果表示中（3秒間）は二重読み取りをブロック
+          if (result && !isPaused) {
+            isPaused = true;
+            playBeep();
+
             const now = new Date();
             const timestamp = now.toLocaleString('ja-JP', {
               year: 'numeric',
@@ -183,27 +228,34 @@
               second: '2-digit'
             });
 
-            // 同じコードの連続読み取り表示のチラつき防止
-            if (contentDiv.dataset.lastText !== result.text) {
-              contentDiv.dataset.lastText = result.text;
-              contentDiv.textContent = `${result.text}  [${result.format}]`;
-              timestampDiv.textContent = timestamp;
-              playBeep();
-            }
+            // 全画面オーバーレイに内容をセットして表示
+            overlayContent.textContent = result.text;
+            overlayTime.textContent = timestamp;
+            overlay.classList.add('show');
+
+            // カウントダウン表示と3秒後の自動復帰
+            let sec = 3;
+            overlayCountdown.textContent = `${sec}秒後に元の画面に戻ります...`;
+            
+            const timer = setInterval(() => {
+              sec--;
+              if (sec > 0) {
+                overlayCountdown.textContent = `${sec}秒後に元の画面に戻ります...`;
+              } else {
+                clearInterval(timer);
+                overlay.classList.remove('show');
+                isPaused = false; // 読み取り再開
+              }
+            }, 1000);
           }
         });
-
-        startBtn.textContent = 'スキャン稼働中';
-        mirrorBtn.style.display = 'inline-block';
       } catch (err) {
-        statusDiv.textContent = 'カメラを起動できませんでした: ' + err.message;
-        startBtn.disabled = false;
-        startBtn.textContent = 'カメラを起動する';
+        statusDiv.textContent = '前面カメラを起動できませんでした: ' + err.message;
+        startBtn.style.display = 'inline-block';
+        cameraContainer.style.display = 'none';
       }
     });
   </script>
 
 </body>
 </html>
-
-	  
